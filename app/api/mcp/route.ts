@@ -108,7 +108,7 @@ function buildServer(): McpServer {
 		{
 			capabilities: { tools: {} },
 			instructions:
-				"Tools for Brian's writing, business, and YouTube analytics. Use `lookup_writing` to find relevant content across articles, LinkedIn posts, and transcripts — an internal router picks which collections to search, and LinkedIn posts are over-fetched and preferred by impressions (falls back to top 3). Use `get_lead_magnets` to retrieve Brian's current business lead magnets. Use `get_offer_stack` for the AI Engineering program's objection → solution map — call it together with `lookup_writing` for any writing task touching the AI program, since it supplies the reader's objections and Brian's credible claims while `lookup_writing` supplies voice and prior art. Use `get_youtube_channel` for Brian's YouTube analytics. Use `get_competitors` to analyze tracked competitors (Owain Lewis and Louis-François Bouchard).",
+				"Tools for Brian's writing, business, and YouTube analytics. Use `lookup_writing` to find relevant content across articles, LinkedIn posts, and transcripts — an internal router picks which collections to search, and LinkedIn posts are over-fetched and preferred by impressions (falls back to top 3). Use `get_lead_magnets` to retrieve Brian's current business lead magnets. Use `get_offer_stack` for Brian's background, Parsity AI Solutions services and the Parsity AI Engineering program. Pair it with `lookup_writing` when drafting content. Use `get_youtube_channel` for Brian's YouTube analytics. Use `get_competitors` to analyze tracked competitors (Owain Lewis and Louis-François Bouchard).",
 		},
 	);
 
@@ -279,9 +279,9 @@ function buildServer(): McpServer {
 	server.registerTool(
 		'get_offer_stack',
 		{
-			title: 'AI Engineering offer stack',
+			title: 'Brian Jenney’s services and AI Engineering offer stack',
 			description:
-				"Returns the objection → solution map for the Parsity AI Engineering program (the 'grand slam offer' stack), plus the credibility story behind it. Call this for any writing task about the AI program — posts, emails, video scripts, sales and landing copy, content angles — not just direct objection handling: the objections are the reader's actual state of mind, so they are what the writing has to speak to. Pair with `lookup_writing` for voice and prior art.",
+				"Returns Brian’s background, buyer objections, pricing, timelines and guarantees for Parsity AI Solutions (custom software, Meta ads for software replacement, founder MVPs) and the Parsity AI Engineering program. Use the matching offer for each audience. Pair with `lookup_writing` for voice and prior art.",
 			inputSchema: {},
 		},
 		async () => {
@@ -298,13 +298,13 @@ function buildServer(): McpServer {
 		{
 			title: 'YouTube channel analytics',
 			description:
-				"Returns analytics and recent videos from a YouTube channel. Includes subscriber count, total views, recent videos with performance metrics, top performers, and engagement trends. Defaults to Brian's channel. Pass a handle (e.g. @owainlewis) or channel ID to analyze competitors.",
+				"Returns analytics and recent videos from a YouTube channel. Includes subscriber count, total views, recent videos with performance metrics, top performers, and engagement trends. Defaults to Brian's developer channel. For Brian's business channel (Parsity AI Solutions), pass UCwztVt9YfHO4_KxEeud-Y-w as channel.",
 			inputSchema: {
 				channel: z
 					.string()
 					.optional()
 					.describe(
-						"YouTube channel handle (e.g. @owainlewis) or channel ID. Defaults to Brian's channel if not provided.",
+						"YouTube channel handle (e.g. @owainlewis) or channel ID. Defaults to Brian's developer channel.",
 					),
 				maxVideos: z
 					.number()

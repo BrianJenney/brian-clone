@@ -1,3 +1,29 @@
+# Brian Jenney’s offers
+
+Brian teaches developers through Parsity.io and leads custom software builds through Parsity AI Solutions. Use the offer that matches the buyer. For business videos use [Brian’s business YouTube channel](https://www.youtube.com/channel/UCwztVt9YfHO4_KxEeud-Y-w).
+
+Brian has 12+ years in software engineering. He was a founding engineer at Scoutbee and Influur, led engineering at Clorox and is a senior engineer at Coupa, which acquired Scoutbee. He leads builds with a small team of senior engineers. At Kairo, the operations app saved the CEO about 10 hours a week.
+
+## Parsity AI Solutions
+
+### [Replace a subscription](https://www.parsityaisolutions.com/replace) · active Meta ads
+
+- **“Every hire costs us another seat and we still need a spreadsheet.”** Rebuild the screens and workflows the team actually uses. The business owns the code, accounts and docs. Keep the old system running through the switch and scope migration around what the vendor can export.
+- **“Will we save money?”** Compare the subscription as headcount grows with the build, hosting and third-party fees. A small bill or compliance-heavy system like payroll usually favors keeping the existing tool. Only quote savings from the buyer’s numbers.
+- **“Can I see it first?”** Ask which tool they use, monthly spend and seat count. After a short call, provide an estimate within 24 hours and a free clickable demo for suitable projects. Most replacements cost $5,000–$20,000 fixed and take a few weeks after scope approval. Confirm the date in writing. CTA: Get my free demo.
+
+### [Launch an MVP or MLP](https://www.parsityaisolutions.com/mvp) · founders
+
+- **“Can we launch before we burn through our budget?”** Use the first call to check feasibility. Choose one core workflow to test demand (MVP) or polish the experience that will bring users back (minimum lovable product, MLP). Agree on scope in writing at kickoff.
+- **“What if it slips?”** One payment under $10,000. The agreed product must be live and usable within two weeks or the client gets their money back. This guarantee applies only to the founder offer.
+- **“Can my team take over?”** Includes security and compliance review, tests, and a client-owned repo, hosting account and documentation. CTA: Start my MVP.
+
+### [Custom software](https://www.parsityaisolutions.com/) · business owners
+
+- **“Our business runs on spreadsheets, our app is stuck, or we need one feature.”** Brian can automate a workflow, rescue an unfinished app or add a missing integration. Start with a call and a working demo. Projects start at $1,000. Quote the work and delivery date in writing before starting. Typical delivery takes a few weeks after scoping. The client owns the software and pays ongoing service costs. CTA: Book a call.
+
+---
+
 # Parsity AI Engineering Program — Grand Slam Offer Stack
 
 Objection → solution mapping for the AI Engineering program. Use for sales

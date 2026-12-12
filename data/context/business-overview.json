@@ -1,7 +1,16 @@
 {
 	"business_name": "Parsity.io",
 	"type": "business_context",
-	"last_updated": "2025-12-15",
+	"last_updated": "2026-12-12",
+	"related_business": {
+		"name": "Parsity AI Solutions",
+		"url": "https://www.parsityaisolutions.com/",
+		"audience": "Business owners and startup founders",
+		"meta_ads": "https://www.parsityaisolutions.com/replace",
+		"mvp": "https://www.parsityaisolutions.com/mvp",
+		"youtube": "https://www.youtube.com/channel/UCwztVt9YfHO4_KxEeud-Y-w",
+		"offer_details": "offer-stack.md"
+	},
 	"location": "Accredited in Indiana, owner based in California",
 	"platform": "Kajabi",
 	"delivery": "100% online",
