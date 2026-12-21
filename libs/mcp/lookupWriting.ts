@@ -55,7 +55,7 @@ type QdrantFilter = {
  * Builds a Qdrant payload filter scoped to fields that are actually indexed
  * for the given source (see scripts/createQdrantIndexes.ts):
  * - posts: `createdAt` (datetime) and `numReactions` (integer)
- * - articles/transcripts: `tags` (keyword match, no index required)
+ * - articles/transcripts: `tags` (keyword), and articles: `author` (keyword)
  *
  * Articles also exclude tracked-other-authors' Medium posts by default -
  * "Brian's writing" search should surface Brian's voice, not a competitor's,
@@ -221,6 +221,34 @@ function mapPayload(
 	};
 }
 
+const KEYWORD_INDEXES = [
+	{ collection: COLLECTIONS.ARTICLES, field: 'author' },
+	{ collection: COLLECTIONS.ARTICLES, field: 'tags' },
+	{ collection: COLLECTIONS.TRANSCRIPTS, field: 'tags' },
+];
+
+let keywordIndexesReady: Promise<void> | undefined;
+
+async function createKeywordIndexes(): Promise<void> {
+	await Promise.all(
+		KEYWORD_INDEXES.map(({ collection, field }) =>
+			qdrantClient.createPayloadIndex(collection, {
+				field_name: field,
+				field_schema: 'keyword',
+				wait: true,
+			}),
+		),
+	);
+}
+
+function ensureKeywordIndexes(): Promise<void> {
+	keywordIndexesReady ??= createKeywordIndexes().catch((err) => {
+		keywordIndexesReady = undefined;
+		console.error('createKeywordIndexes failed:', err);
+	});
+	return keywordIndexesReady;
+}
+
 async function fetchSource(
 	source: WritingSource,
 	embedding: number[],
@@ -228,6 +256,7 @@ async function fetchSource(
 	filter?: QdrantFilter,
 ): Promise<WritingHit[]> {
 	try {
+		if (filter && source !== 'post') await ensureKeywordIndexes();
 		const raw = await qdrantClient.search(COLLECTION_BY_SOURCE[source], {
 			vector: embedding,
 			limit,
