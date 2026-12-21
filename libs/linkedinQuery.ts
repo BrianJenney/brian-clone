@@ -75,7 +75,7 @@ export async function parseLinkedInQuery(
 	naturalLanguageQuery: string,
 ): Promise<LinkedInQueryFilters> {
 	const result = await openai.responses.parse({
-		model: 'gpt-5-mini',
+		model: 'gpt-6.1-terra',
 		reasoning: { effort: 'low' },
 		input: [
 			{ role: 'system', content: SYSTEM_PROMPT },
